@@ -1,0 +1,43 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Distributions and packaging
+.Python
+env/
+venv/
+lib/
+lib64/
+*.egg
+*.whl
+
+# OS-specific files
+.DS_Store
+.Trashes
+Thumbs.db
+
+# IDE-specific files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Docker
+docker-compose.override.yml
+*.env
+.dockerignore
+build/
+dist/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log

@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:13
+    restart: always
+    environment:
+      POSTGRES_DB: taskmanager_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432" # Expose PostgreSQL port for potential external access/tools
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d taskmanager_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: on-failure
+    ports:
+      - "5001:5001"
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/taskmanager_db
+    depends_on:
+      db:
+        condition: service_healthy
+    entrypoint: ["bash", "/app/wait-for-it.sh", "db", "--", "python", "main.py"]
+
+volumes:
+  db_data:
